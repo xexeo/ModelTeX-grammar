@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-grammar — Syntax &amp; Railroad Diagrams for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Wirth / SQLite-style syntax and railroad diagrams for LaTeX and TikZ, part of the ModelTeX family.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-grammar/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-grammar/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-grammar icon">
+        <span>ModelTeX<span class="suffix">-grammar</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#status">Status</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-grammar logo"></div>
+        <div class="badges">
+          <span class="badge wip">In development</span>
+          <span class="badge">Wirth (1977) · EBNF · SQLite Style</span>
+          <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>Syntax &amp; railroad diagrams in native LaTeX &amp; TikZ</h1>
+        <p class="lead">Draw compositional syntax (railroad) diagrams following Niklaus Wirth's graphical EBNF conventions and SQLite-style track diagrams, reusing <code>modeltex-base</code> for <code>\ModelTeXSetStyle</code> and <code>\diagramfit</code> — with rounded terminal pills, rectangular non-terminals, optional bypasses, stacked choices, separator loops, and pure black-and-white <code>monochrome</code> output.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-grammar">GitHub Repository</a>
+          <a class="btn btn-secondary" href="#overview">Planned Vocabulary</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Planned Railroad Diagram Vocabulary</h2>
+        <p class="sec-sub">Being developed from a single 4-phase literate source (<code>modeltex-grammar.dtx</code>) with dual-engine verification.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Tokens &amp; Rules</span>
+            <h3>Terminals, Non-Terminals &amp; Comments</h3>
+            <p><code>\GTerm</code> (rounded pill), <code>\GNonTerm</code> (production box), <code>\GComment</code> (inline annotation), and <code>\GSkip</code> (empty track).</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Branching</span>
+            <h3>Sequences, Optionals &amp; Choices</h3>
+            <p><code>\GSeq</code>, <code>\GOpt</code> (bypass arc), and <code>\GChoice</code> / <code>\GAlt</code> (multi-track vertical alternatives with smooth rounded junctions).</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Repetition</span>
+            <h3>One-or-More &amp; Zero-or-More Loops</h3>
+            <p><code>\GLoop</code> (with optional return-track separator) and <code>\GZeroOrMore</code>, plus scoped <code>\ModelTeXSetStyle</code> and <code>[monochrome]</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="wrap">
+        <h2 class="sec-title">Development Status</h2>
+        <p class="sec-sub">Active implementation in progress: the 4-phase literate manual, executable test suite on <code>pdfLaTeX</code> and <code>LuaLaTeX</code>, and rendered example gallery (including strict black-and-white <code>[monochrome]</code> output) will be published here upon release of <code>v0.1.0</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
