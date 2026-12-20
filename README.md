@@ -4,17 +4,18 @@
 
 # ModelTeX-grammar
 
-> **Status:** In development (WIP)
-
-**Syntax / Railroad Diagrams (Wirth 1977 / EBNF / SQLite style) for LaTeX / TikZ** — part of the [ModelTeX](https://xexeo.github.io/ModelTeX/) family. Because syntax railroad diagrams are recursive compositional track trees (sequences, alternatives, optionals, and loops), `grammardiagram` renders directly on `tikzpicture` while reusing `modeltex-base` for `\ModelTeXDeclareStyle` / `\ModelTeXSetStyle` and `\diagramfit`.
+**Syntax / Railroad Diagrams (Wirth 1977 / EBNF / SQLite style) for LaTeX / TikZ** — part of the [ModelTeX](https://xexeo.github.io/ModelTeX/) family. Because syntax railroad diagrams are compositional recursive box-and-track trees rather than node-and-edge graphs, `grammardiagram` composes baseline-aligned TikZ boxes directly while reusing `modeltex-base` for `\ModelTeXDeclareStyle` / `\ModelTeXSetStyle` and `\diagramfit`.
 
 - **Web page (EN):** https://xexeo.github.io/ModelTeX-grammar/
 - **Página Web (PT-BR):** https://xexeo.github.io/ModelTeX-grammar/pt/
+- **Manual (PDF):** https://xexeo.github.io/ModelTeX-grammar/manual.pdf
+- **Version:** `0.1.0`
 
-## Planned Scope
+## Features
 
-- **Terminals & Non-terminals:** Rounded stadium pills (`\GTerm`) and rectangular production boxes (`\GNonTerm`), plus literal/keyword highlights and inline comments (`\GComment`).
-- **Compositional Railroad Combinators:** Sequences (`\GSeq`), optional bypasses (`\GOpt`), multi-way choices (`\GChoice` / `\GAlt`), zero-or-more / one-or-more repetition loops with optional separator on the return track (`\GLoop`, `\GZeroOrMore`).
+- **Terminals & Non-terminals:** Rounded stadium pills (`\GTerm`), rectangular production boxes (`\GNonTerm`), inline comments (`\GComment`), and empty pass-through tracks (`\GSkip`).
+- **Compositional Railroad Combinators:** Sequences (`\GSeq`), optional bypass arcs (`\GOpt`), multi-way choices (`\GChoice` / `\GAlt`), one-or-more repetition loops with optional return-track separators (`\GLoop`), and zero-or-more repetition (`\GZeroOrMore`).
+- **Arbitrary Recursive Nesting:** Every element is aligned on the horizontal track baseline (`y=0`) via LaTeX3 depth-safe boxes, preventing overlaps and register collisions.
 - **Styling & Monochrome:** Global/scoped restyling via `\ModelTeXSetStyle`, local `color=` overrides, and strict black-and-white `[monochrome]` output verified on both `pdfLaTeX` and `LuaLaTeX`.
 
 ## Repository Structure

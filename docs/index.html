@@ -20,7 +20,9 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
-        <a href="#status">Status</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="manual.pdf">Manual PDF</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         <span class="lang-switch" aria-label="Language">
           <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
@@ -35,7 +37,7 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-grammar logo"></div>
         <div class="badges">
-          <span class="badge wip">In development</span>
+          <span class="badge stable">v0.1.0 · Released</span>
           <span class="badge">Wirth (1977) · EBNF · SQLite Style</span>
           <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
           <span class="badge">LPPL 1.3c</span>
@@ -43,16 +45,16 @@
         <h1>Syntax &amp; railroad diagrams in native LaTeX &amp; TikZ</h1>
         <p class="lead">Draw compositional syntax (railroad) diagrams following Niklaus Wirth's graphical EBNF conventions and SQLite-style track diagrams, reusing <code>modeltex-base</code> for <code>\ModelTeXSetStyle</code> and <code>\diagramfit</code> — with rounded terminal pills, rectangular non-terminals, optional bypasses, stacked choices, separator loops, and pure black-and-white <code>monochrome</code> output.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-grammar">GitHub Repository</a>
-          <a class="btn btn-secondary" href="#overview">Planned Vocabulary</a>
+          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
+          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
         </div>
       </div>
     </section>
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Planned Railroad Diagram Vocabulary</h2>
-        <p class="sec-sub">Being developed from a single 4-phase literate source (<code>modeltex-grammar.dtx</code>) with dual-engine verification.</p>
+        <h2 class="sec-title">Complete Railroad Diagram Vocabulary</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-grammar.dtx</code>) with a 4-test executable verification suite on pdfLaTeX and LuaLaTeX.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Tokens &amp; Rules</span>
@@ -73,10 +75,38 @@
       </div>
     </section>
 
-    <section id="status">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Development Status</h2>
-        <p class="sec-sub">Active implementation in progress: the 4-phase literate manual, executable test suite on <code>pdfLaTeX</code> and <code>LuaLaTeX</code>, and rendered example gallery (including strict black-and-white <code>[monochrome]</code> output) will be published here upon release of <code>v0.1.0</code>.</p>
+        <h2 class="sec-title">Rendered Syntax Diagram Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone examples in <code>examples/</code> and verified on both pdfLaTeX and LuaLaTeX.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Wirth EBNF Style</span>
+            <h3>Arithmetic Expression Grammar</h3>
+            <div class="fig"><img src="ex-expr.png" alt="Arithmetic expression railroad diagram"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Monochrome · Print-Ready</span>
+            <h3>Pure Black-and-White JSON Array (<code>[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white JSON array railroad diagram"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">SQLite Style · Nested Combinators</span>
+            <h3><code>SELECT</code> Statement Production with Optional Clauses &amp; Separator Loop</h3>
+            <div class="fig"><img src="ex-sql.png" alt="SQLite-style SELECT syntax diagram"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Build &amp; Verify</h2>
+        <p class="sec-sub">Requires <code>modeltex-base</code> v0.6.5+ (for <code>\ModelTeXSetStyle</code> and <code>\diagramfit</code>). Extract the package and test suite from <code>modeltex-grammar.dtx</code>:</p>
+        <pre><code>latex modeltex-grammar.ins
+pdflatex -halt-on-error modeltex-grammar-tests.tex
+lualatex -halt-on-error modeltex-grammar-tests.tex
+lualatex modeltex-grammar.dtx</code></pre>
       </div>
     </section>
   </main>

@@ -20,7 +20,9 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Visão Geral</a>
-        <a href="#status">Situação</a>
+        <a href="#examples">Exemplos</a>
+        <a href="#install">Instalação</a>
+        <a href="../manual.pdf">Manual PDF</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         <span class="lang-switch" aria-label="Idioma">
           <a href="../"><span class="flag flag-us"></span>EN</a>
@@ -35,7 +37,7 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-grammar"></div>
         <div class="badges">
-          <span class="badge wip">Em desenvolvimento</span>
+          <span class="badge stable">v0.1.0 · Lançado</span>
           <span class="badge">Wirth (1977) · EBNF · Estilo SQLite</span>
           <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
           <span class="badge">LPPL 1.3c</span>
@@ -43,16 +45,16 @@
         <h1>Diagramas sintáticos (railroad) nativos em LaTeX &amp; TikZ</h1>
         <p class="lead">Componha diagramas sintáticos (ferroviários / <em>railroad</em>) segundo as convenções de Niklaus Wirth (1977) e o estilo SQLite, reutilizando <code>modeltex-base</code> para <code>\ModelTeXSetStyle</code> e <code>\diagramfit</code> — com terminais arredondados, não-terminais retangulares, desvios opcionais, alternativas empilhadas, laços com separador e modo preto e branco <code>monochrome</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-grammar">Repositório GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Vocabulário Planejado</a>
+          <a class="btn btn-primary" href="../manual.pdf">Ler o Manual em 4 Fases (PDF)</a>
+          <a class="btn btn-secondary" href="#examples">Explorar Exemplos</a>
         </div>
       </div>
     </section>
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Vocabulário Planejado de Diagramas Sintáticos</h2>
-        <p class="sec-sub">Em desenvolvimento a partir de fonte literária única em 4 fases (<code>modeltex-grammar.dtx</code>) com verificação em ambos os motores.</p>
+        <h2 class="sec-title">Vocabulário Completo de Diagramas Sintáticos</h2>
+        <p class="sec-sub">Gerado a partir de fonte literária única em 4 fases (<code>modeltex-grammar.dtx</code>) com suíte executável de 4 testes em pdfLaTeX e LuaLaTeX.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Símbolos e Regras</span>
@@ -73,10 +75,38 @@
       </div>
     </section>
 
-    <section id="status">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Situação do Desenvolvimento</h2>
-        <p class="sec-sub">Implementação em andamento: o manual literário em 4 fases, a suíte de testes em <code>pdfLaTeX</code> e <code>LuaLaTeX</code> e a galeria de exemplos (incluindo saída estritamente preto e branco <code>[monochrome]</code>) serão publicados aqui com a versão <code>v0.1.0</code>.</p>
+        <h2 class="sec-title">Exemplos de Diagramas Sintáticos Renderizados</h2>
+        <p class="sec-sub">Compilados diretamente dos exemplos em <code>examples/</code> e verificados em pdfLaTeX e LuaLaTeX.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Estilo Wirth EBNF</span>
+            <h3>Gramática de Expressão Aritmética</h3>
+            <div class="fig"><img src="../ex-expr.png" alt="Diagrama sintático de expressão aritmética"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Monocromático · Pronto para Impressão</span>
+            <h3>Array JSON em Preto e Branco (<code>[monochrome]</code>)</h3>
+            <div class="fig"><img src="../ex-monochrome.png" alt="Diagrama sintático JSON estritamente preto e branco"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Estilo SQLite · Combinadores Aninhados</span>
+            <h3>Comando <code>SELECT</code> com Cláusulas Opcionais e Lista Separada por Vírgulas</h3>
+            <div class="fig"><img src="../ex-sql.png" alt="Diagrama sintático SELECT estilo SQLite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Compilação e Verificação</h2>
+        <p class="sec-sub">Requer <code>modeltex-base</code> v0.6.5+ (para <code>\ModelTeXSetStyle</code> e <code>\diagramfit</code>). Extraia o pacote e a suíte de testes de <code>modeltex-grammar.dtx</code>:</p>
+        <pre><code>latex modeltex-grammar.ins
+pdflatex -halt-on-error modeltex-grammar-tests.tex
+lualatex -halt-on-error modeltex-grammar-tests.tex
+lualatex modeltex-grammar.dtx</code></pre>
       </div>
     </section>
   </main>
