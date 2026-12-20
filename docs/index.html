@@ -45,9 +45,12 @@
         <h1>Syntax &amp; railroad diagrams in native LaTeX &amp; TikZ</h1>
         <p class="lead">Draw compositional syntax (railroad) diagrams following Niklaus Wirth's graphical EBNF conventions and SQLite-style track diagrams, reusing <code>modeltex-base</code> for <code>\ModelTeXSetStyle</code> and <code>\diagramfit</code> — with rounded terminal pills, rectangular non-terminals, optional bypasses, stacked choices, separator loops, and pure black-and-white <code>monochrome</code> output.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">Read the 4-Phase Manual (PDF)</a>
-          <a class="btn btn-secondary" href="#examples">Explore Examples</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-grammar">GitHub</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
+
       </div>
     </section>
 
@@ -107,6 +110,19 @@
 pdflatex -halt-on-error modeltex-grammar-tests.tex
 lualatex -halt-on-error modeltex-grammar-tests.tex
 lualatex modeltex-grammar.dtx</code></pre>
+      </div>
+    </section>
+      <section class="alt" id="quick-reference">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference</h2>
+        <p>Combine terminals, nonterminals and repetition to describe a production. <a href="manual.pdf">See the manual for all options.</a></p>
+        <pre><code>\usepackage{modeltex-grammar}
+
+\begin{grammardiagram}[monochrome,title=json-array]
+  \GTerm{[}
+  \GZeroOrMore{\GNonTerm{value}}{\GTerm{,}}
+  \GTerm{]}
+\end{grammardiagram}</code></pre>
       </div>
     </section>
   </main>
